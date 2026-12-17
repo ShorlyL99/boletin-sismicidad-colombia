@@ -2,7 +2,7 @@
 
 Genera cada semana un boletín de sismicidad a partir del catálogo del Servicio Geológico Colombiano (SGC), como los informes periódicos que producen los observatorios y las áreas de gestión del riesgo. Un script en Python lee el catálogo, compara la semana con el historial del año, redacta un resumen automático y entrega un HTML autocontenido con mapa interactivo, gráficas y tablas.
 
-**Ejemplo:** [`boletines/boletin-2026-S50.html`](boletines/boletin-2026-S50.html), semana del 7 al 13 de diciembre de 2026. Para verlo, descarga el archivo y ábrelo en el navegador.
+**Ver los boletines:** [shorlyl99.github.io/boletin-sismicidad-colombia/boletines/](https://shorlyl99.github.io/boletin-sismicidad-colombia/boletines/). El más reciente es el de la [semana 50 de 2026](https://shorlyl99.github.io/boletin-sismicidad-colombia/boletines/boletin-2026-S50.html), del 7 al 13 de diciembre.
 
 ## Qué encontró el boletín de la semana 50
 
@@ -47,7 +47,7 @@ python -m venv .venv
 ```
 boletin.py          lectura del catálogo, análisis y generación del HTML
 test_boletin.py     pruebas con un catálogo sintético y con el formato real del CSV del SGC
-boletines/          boletines generados (boletin-AAAA-SNN.html)
+boletines/          boletines generados (boletin-AAAA-SNN.html) e index.html, publicados con GitHub Pages
 datos/              CSV del SGC (no se versiona)
 ```
 
@@ -59,7 +59,6 @@ datos/              CSV del SGC (no se versiona)
 
 ## Próximos pasos
 
-- Publicar el archivo de boletines con GitHub Pages.
 - Calcular el valor b de Gutenberg‑Richter por zona y estimar la magnitud de completitud.
 - Detectar enjambres con DBSCAN espaciotemporal en lugar de agrupar por localidad.
 

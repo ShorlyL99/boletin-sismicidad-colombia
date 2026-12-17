@@ -240,7 +240,23 @@ def main():
     iso = inicio.isocalendar()
     destino = a.salida / f"boletin-{iso.year}-S{iso.week:02d}.html"
     destino.write_text(generar(df, inicio), encoding="utf-8")
+    escribir_indice(a.salida)
     print(destino)
+
+
+def escribir_indice(carpeta):
+    """Archivo de boletines (index.html) para GitHub Pages, del más reciente al más antiguo."""
+    items = "".join(f'<li><a href="{p.name}">Semana {p.stem[-2:]} de {p.stem[8:12]}</a></li>'
+                    for p in sorted(carpeta.glob("boletin-*-S*.html"), reverse=True))
+    (carpeta / "index.html").write_text(
+        f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Boletines semanales de sismicidad · Colombia</title>
+<style>body{{font:16px/1.6 system-ui,Segoe UI,sans-serif;color:#1d2a22;max-width:640px;margin:0 auto;padding:32px 24px;background:#fbfaf7}}
+a{{color:#2b5d3a}} li{{margin:6px 0}} p{{color:#5b6a60}}</style></head><body>
+<h1>Boletines semanales de sismicidad · Colombia</h1>
+<p>Generados con Python a partir del catálogo del Servicio Geológico Colombiano. No son productos oficiales del SGC.
+<a href="https://github.com/ShorlyL99/boletin-sismicidad-colombia">Código y método</a>.</p>
+<ul>{items}</ul></body></html>""", encoding="utf-8")
 
 
 if __name__ == "__main__":
