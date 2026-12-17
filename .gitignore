@@ -1,0 +1,4 @@
+.venv/
+__pycache__/
+# los CSV del SGC se descargan cada semana; no se versionan
+datos/*.csv
